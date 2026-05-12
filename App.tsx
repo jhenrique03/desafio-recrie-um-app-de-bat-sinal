@@ -1,10 +1,19 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { StatusBar } from "expo-status-bar";
+import { StyleSheet, Text, View } from "react-native";
+import { Formulario } from "./src/telas/Formulario/Formulario";
+import { Inicial } from "./src/telas/Inicial/Inicial";
+import { useState } from "react";
 
 export default function App() {
+  const [tela, setTela] = useState("inicial");
+
   return (
     <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
+      {tela === "inicial" ? (
+        <Inicial mudarTela={setTela} />
+      ) : (
+        <Formulario mudarTela={setTela} />
+      )}
       <StatusBar style="auto" />
     </View>
   );
@@ -13,8 +22,8 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
   },
 });
